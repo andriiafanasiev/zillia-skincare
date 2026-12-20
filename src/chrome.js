@@ -1,6 +1,7 @@
 // Shared storefront chrome: header, mobile menu, cart drawer, footer and toast.
 import { lang, t, langSwitch } from './lib/i18n.js';
-import { img, byId, categories, FREE_SHIPPING } from './data.js';
+import { byId, categories, FREE_SHIPPING } from './data.js';
+import { pack } from './pack.js';
 import { cart, totals } from './store.js';
 
 export const money = (n) => `${n.toLocaleString('uk-UA')} ₴`;
@@ -16,17 +17,16 @@ export const icons = {
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 };
 
-export const logo = (cls = '') =>
-  `<span class="inline-flex items-center gap-2 text-moss ${cls}"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 4c4.6 5.8 7.4 9.6 7.4 13.3a7.4 7.4 0 0 1-14.8 0C8.6 13.6 11.4 9.8 16 4Z"/><path d="M16 28V15.5m0 5 3.6-3.6M16 23.5l-3.2-3.2" stroke-linecap="round"/></svg><span class="font-[family-name:var(--font-display)] text-[27px] leading-none tracking-[0.02em]">ZILLIA</span></span>`;
+export const logo = (cls = '') => `<span class="logo ${cls}">Zillia</span>`;
 
 const nav = [
   { href: 'shop.html', label: { en: 'Shop all', uk: 'Усі товари' } },
   { href: 'shop.html?cat=serum', label: { en: 'Serums', uk: 'Сироватки' } },
   { href: 'index.html#routine', label: { en: 'Routines', uk: 'Ритуали' } },
-  { href: 'index.html#lab', label: { en: 'Our lab', uk: 'Лабораторія' } },
+  { href: 'index.html#inside', label: { en: 'What’s inside', uk: 'Що всередині' } },
 ];
 
-export function card(p, { eager = false } = {}) {
+export function card(p) {
   const out = p.stock === 0;
   const low = p.stock > 0 && p.stock < 10;
   const tag = out
@@ -34,20 +34,19 @@ export function card(p, { eager = false } = {}) {
     : low
       ? `<span class="tag">${t({ en: `Only ${p.stock} left`, uk: `Залишилось ${p.stock}` })}</span>`
       : p.badge === 'best'
-        ? `<span class="tag tag-best">★ ${t({ en: 'Best seller', uk: 'Бестселер' })}</span>`
+        ? `<span class="tag tag-best">${t({ en: 'Best seller', uk: 'Бестселер' })}</span>`
         : p.badge === 'new'
           ? `<span class="tag">${t({ en: 'New', uk: 'Новинка' })}</span>`
           : p.badge === 'set'
             ? `<span class="tag">${t({ en: 'Set', uk: 'Набір' })}</span>`
             : '';
   return `<article class="card">
+    <a href="product.html?id=${p.id}" class="card-photo" style="--tile:${p.tile}" aria-label="${esc(t(p.name))}">${pack(p, 520)}</a>
     ${tag}
-    <a href="product.html?id=${p.id}" class="card-photo" aria-label="${esc(t(p.name))}"><img src="${img(p.photo, 512)}" alt="" ${eager ? '' : 'loading="lazy"'} width="512" height="512"></a>
     ${out ? '' : `<button class="quick-add" data-add="${p.id}" aria-label="${t({ en: 'Add to bag', uk: 'Додати в кошик' })}: ${esc(t(p.name))}">${icons.plus}</button>`}
     <div class="card-label">
-      <span class="card-active">${t(p.active)}, ${p.vol}</span>
       <a href="product.html?id=${p.id}" class="card-name">${t(p.name)}</a>
-      <div class="card-meta"><span>${money(p.price)}</span>${p.old ? `<s>${money(p.old)}</s>` : ''}</div>
+      <div class="card-meta"><span>${money(p.price)}</span>${p.old ? `<s>${money(p.old)}</s>` : ''}<span class="card-active">${t(p.active)}</span></div>
     </div>
   </article>`;
 }
@@ -62,7 +61,7 @@ export function toast(html) {
     el.setAttribute('role', 'status');
     document.body.append(el);
   }
-  el.innerHTML = `<div class="flex items-center gap-3 rounded-full bg-moss py-2.5 pl-3 pr-5 text-[14px] text-paper shadow-xl">${html}</div>`;
+  el.innerHTML = `<div class="flex items-center gap-3 bg-moss py-2.5 pl-3 pr-5 text-[14px] text-paper shadow-xl">${html}</div>`;
   requestAnimationFrame(() => el.classList.add('show'));
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
@@ -87,73 +86,48 @@ export function addToCart(id, qty = 1, btn) {
     void c.offsetWidth;
     c.classList.add('bump');
   }
-  toast(`<img src="${img(p.photo, 256)}" alt="" class="h-8 w-8 rounded-full bg-clay object-contain p-0.5"><span>${t({ en: 'Added to bag', uk: 'Додано в кошик' })}</span><button class="ml-2 underline underline-offset-4" data-open-cart>${t({ en: 'View', uk: 'Переглянути' })}</button>`);
+  toast(`<span class="thumb h-9 w-9" style="--tile:${p.tile}">${pack(p, 120)}</span><span>${t({ en: 'Added to bag', uk: 'Додано в кошик' })}</span><button class="ml-2 underline underline-offset-4" data-open-cart>${t({ en: 'View', uk: 'Переглянути' })}</button>`);
 }
 
 /* ---------- Header, footer, drawer ---------- */
 function headerHtml() {
-  const page = location.pathname.split('/').pop() || 'index.html';
   return `
-  <div class="bg-moss text-[13px] text-paper">
-    <p class="wrap py-2 text-center text-paper/90">${t({ en: `Free Nova Poshta delivery on orders over ${money(FREE_SHIPPING)}`, uk: `Безкоштовна доставка Новою Поштою від ${money(FREE_SHIPPING)}` })}</p>
-  </div>
-  <header data-header class="sticky top-0 z-50">
-    <div class="wrap flex h-16 items-center justify-between gap-6 lg:h-[72px]">
-      <a href="index.html" aria-label="Zillia, ${t({ en: 'home', uk: 'головна' })}">${logo()}</a>
-      <nav class="hidden items-center gap-8 text-[15px] lg:flex" aria-label="Main">
-        ${nav.map((n) => `<a href="${n.href}" class="text-[#717f5d] transition-colors hover:text-moss ${page === n.href ? '!text-moss' : ''}">${t(n.label)}</a>`).join('')}
-      </nav>
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="lang hidden items-center sm:flex" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
-        <button class="flex h-11 items-center gap-2 rounded-full bg-moss pl-4 pr-3 text-paper hover:bg-[#3a4829]" data-open-cart aria-label="${t({ en: 'Open bag', uk: 'Відкрити кошик' })}">${icons.bag}<span class="cart-count !bg-paper !text-moss" data-cart-count>0</span></button>
-        <button class="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5 lg:hidden" data-menu-btn aria-expanded="false" aria-label="${t({ en: 'Menu', uk: 'Меню' })}">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        </button>
-      </div>
+  <header data-header class="top">
+    <a href="index.html" aria-label="Zillia, ${t({ en: 'home', uk: 'головна' })}">${logo()}</a>
+    <nav class="top-nav" aria-label="Main">${nav.map((n) => `<a href="${n.href}">${t(n.label)}</a>`).join('')}</nav>
+    <div class="top-right">
+      <div class="lang hidden sm:flex" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
+      <button class="bag-btn" data-open-cart aria-label="${t({ en: 'Open bag', uk: 'Відкрити кошик' })}">${t({ en: 'Bag', uk: 'Кошик' })} <span class="cart-count" data-cart-count>0</span></button>
+      <button class="menu-btn" data-menu-btn aria-expanded="false" aria-label="${t({ en: 'Menu', uk: 'Меню' })}"><i></i><i></i></button>
     </div>
-    <div data-menu hidden class="border-t hair bg-paper lg:hidden">
-      <nav class="wrap flex flex-col py-3 text-lg" aria-label="Mobile">
-        ${nav.map((n) => `<a href="${n.href}" class="border-b hair py-3.5 last:border-0">${t(n.label)}</a>`).join('')}
-        <div class="lang flex items-center gap-1 py-3" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
-      </nav>
+    <div data-menu hidden class="top-menu">
+      <nav aria-label="Mobile">${nav.map((n) => `<a href="${n.href}">${t(n.label)}</a>`).join('')}</nav>
+      <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
     </div>
   </header>`;
 }
 
 function footerHtml() {
   return `
-  <footer class="mt-24 lg:mt-32">
-    <div class="wrap">
-      <div class="grid gap-12 border-t hair pt-14 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
-        <div>
-          ${logo()}
-          <p class="muted mt-5 max-w-[32ch] text-[15px] leading-relaxed">${t({ en: 'Small-batch skincare made in Lviv. Every formula prints its active ingredient and percentage on the bottle.', uk: 'Догляд малими партіями зі Львова. На кожному флаконі вказаний активний інгредієнт і його відсоток.' })}</p>
-          <a href="shop.html" class="btn btn-ink btn-sm mt-6">${t({ en: 'Shop now', uk: 'До каталогу' })}</a>
-        </div>
-        <div class="text-[15px]">
-          <p class="mb-4 font-medium text-moss">${t({ en: 'Shop', uk: 'Магазин' })}</p>
-          <ul class="muted space-y-2.5">${categories.map((c) => `<li><a class="hover:text-moss" href="shop.html?cat=${c.id}">${t(c.name)}</a></li>`).join('')}</ul>
-        </div>
-        <div class="text-[15px]">
-          <p class="mb-4 font-medium text-moss">${t({ en: 'Help', uk: 'Допомога' })}</p>
-          <ul class="muted space-y-2.5">
-            <li>${t({ en: 'Delivery 1–3 days', uk: 'Доставка 1–3 дні' })}</li>
-            <li>${t({ en: 'Card or cash on delivery', uk: 'Картка або оплата при отриманні' })}</li>
-            <li>${t({ en: '14 days to return', uk: '14 днів на повернення' })}</li>
-            <li><a class="hover:text-moss" href="tel:+380441234567">+380 44 123 45 67</a></li>
-          </ul>
-        </div>
-        <div class="text-[15px]">
-          <p class="mb-4 font-medium text-moss">${t({ en: 'Behind the shop', uk: 'За лаштунками' })}</p>
-          <p class="muted max-w-[30ch]">${t({ en: 'Place an order and watch it arrive in the shop’s CRM.', uk: 'Оформіть замовлення і подивіться, як воно з’явиться в CRM магазину.' })}</p>
-          <a href="admin.html" class="btn btn-line btn-sm mt-4">${t({ en: 'Open the CRM', uk: 'Відкрити CRM' })} ${icons.arrow}</a>
-        </div>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-crm">
+        <p>${t({ en: 'Place an order and watch it land in the shop’s CRM', uk: 'Оформіть замовлення і подивіться, як воно падає в CRM магазину' })}</p>
+        <a href="admin.html" class="btn btn-sand">${t({ en: 'Open the CRM', uk: 'Відкрити CRM' })}</a>
       </div>
-      <p class="pointer-events-none mt-14 select-none text-center font-[family-name:var(--font-display)] text-[clamp(5rem,22vw,20rem)] leading-[0.8] tracking-[-0.01em] text-clay" aria-hidden="true">ZILLIA</p>
-      <div class="mt-8 flex flex-col gap-2 border-t hair py-6 text-[13px] text-[#717f5d] md:flex-row md:justify-between">
-        <p>© 2026 Zillia. ${t({ en: 'Demo website: a fictional brand, no real orders are sent. Design and photos adapted from the free Skinrize template by Muddasir Hussain.', uk: 'Демо-сайт: вигаданий бренд, реальні замовлення не надсилаються. Дизайн і фото адаптовано з безкоштовного шаблону Skinrize (Muddasir Hussain).' })}</p>
-        <p class="shrink-0">${t({ en: 'Development', uk: 'Розробка' })}: <a class="text-moss hover:underline" href="https://andriiafanasiev.github.io/portfolio/">${t({ en: 'Andrii Levchenko', uk: 'Андрій Левченко' })}</a></p>
-      </div>
+      <ul>${categories.map((c) => `<li><a href="shop.html?cat=${c.id}">${t(c.name)}</a></li>`).join('')}</ul>
+      <ul>
+        <li>${t({ en: `Free delivery over ${money(FREE_SHIPPING)}`, uk: `Безкоштовна доставка від ${money(FREE_SHIPPING)}` })}</li>
+        <li>${t({ en: 'Nova Poshta, 1–3 days', uk: 'Нова Пошта, 1–3 дні' })}</li>
+        <li>${t({ en: 'Card or cash on delivery', uk: 'Картка або оплата при отриманні' })}</li>
+        <li>${t({ en: '14 days to return', uk: '14 днів на повернення' })}</li>
+        <li><a href="tel:+380441234567">+380 44 123 45 67</a></li>
+      </ul>
+    </div>
+    <p class="foot-word" aria-hidden="true">Zillia</p>
+    <div class="wrap foot-note">
+      <p>© 2026 Zillia. ${t({ en: 'Demo website: a fictional brand, no real orders are sent. Packaging mockups from Unsplash.', uk: 'Демо-сайт: вигаданий бренд, реальні замовлення не надсилаються. Мокапи пакування з Unsplash.' })}</p>
+      <p>${t({ en: 'Design and development', uk: 'Дизайн і розробка' })}: <a href="https://andriiafanasiev.github.io/portfolio/">${t({ en: 'Andrii Levchenko', uk: 'Андрій Левченко' })}</a></p>
     </div>
   </footer>`;
 }
@@ -194,7 +168,7 @@ export function renderCart() {
     .map((l) => {
       const p = byId(l.id);
       return `<li class="flex gap-4 py-5">
-        <a href="product.html?id=${p.id}" class="grid h-24 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-clay p-2"><img src="${img(p.photo, 256)}" alt="" class="h-full w-full object-contain"></a>
+        <a href="product.html?id=${p.id}" class="thumb h-24 w-20" style="--tile:${p.tile}">${pack(p, 160)}</a>
         <div class="flex min-w-0 flex-1 flex-col">
           <a href="product.html?id=${p.id}" class="text-[15px] font-medium leading-snug">${t(p.name)}</a>
           <span class="muted text-[13px]">${p.vol}</span>
@@ -253,6 +227,8 @@ export function mountChrome() {
     const open = mb.getAttribute('aria-expanded') !== 'true';
     mb.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
+    head.classList.toggle('is-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
   });
 
   document.addEventListener('click', (e) => {

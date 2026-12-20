@@ -6,12 +6,11 @@ const params = new URLSearchParams(location.search);
 const state = { cat: params.get('cat') || 'all', concern: params.get('concern') || '', sort: 'popular' };
 
 document.querySelector('[data-page]').innerHTML = `
-<section class="wrap pb-6 pt-8 lg:pt-12">
-  <span class="eyebrow">${t({ en: 'Shop', uk: 'Магазин' })}</span>
-  <h1 class="display mt-4 text-[clamp(2.8rem,6vw,5rem)]" data-title></h1>
+<section class="wrap shop-head">
+  <h1 class="display text-[clamp(5rem,19vw,19rem)]" data-title></h1>
   <p class="muted mt-4 max-w-[52ch] text-[16px]" data-lead></p>
 </section>
-<div class="sticky top-16 z-30 border-y hair bg-paper/90 backdrop-blur-md lg:top-[72px]">
+<div class="shop-bar">
   <div class="wrap flex items-center gap-3 py-3">
     <div class="scroll-x -mx-1 flex flex-1 gap-2 overflow-x-auto px-1" role="group" aria-label="${t({ en: 'Category', uk: 'Категорія' })}">
       <button class="chip" data-cat="all">${t({ en: 'All', uk: 'Усі' })}</button>
@@ -31,7 +30,7 @@ document.querySelector('[data-page]').innerHTML = `
     ${concerns.map((c) => `<button class="chip h-9 text-[13px]" data-concern="${c.id}">${t(c.name)}</button>`).join('')}
   </div>
   <p class="mb-6 text-[14px] text-ink/55" data-count aria-live="polite"></p>
-  <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4" data-grid></div>
+  <div class="cards" data-grid></div>
 </section>`;
 
 mountChrome();
@@ -55,8 +54,8 @@ function render() {
 
   document.querySelector('[data-count]').textContent = t({ en: `${list.length} products`, uk: `Знайдено: ${list.length}` });
   grid.innerHTML = list.length
-    ? list.map((p, i) => card(p, { eager: i < 4 })).join('')
-    : `<div class="col-span-full rounded-[20px] bg-mist px-6 py-16 text-center">
+    ? list.map((p) => card(p)).join('')
+    : `<div class="col-span-full bg-mist px-6 py-16 text-center">
         <p class="display text-2xl">${t({ en: 'Nothing in this combination', uk: 'У такому поєднанні нічого немає' })}</p>
         <button class="btn btn-line mt-6" data-reset>${t({ en: 'Clear the concern filter', uk: 'Скинути фільтр' })}</button></div>`;
 
