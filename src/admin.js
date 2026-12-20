@@ -1,6 +1,7 @@
 // CRM: the shop's order desk. Reads and writes the same localStorage as the storefront.
 import { lang, t, langSwitch } from './lib/i18n.js';
-import { byId, img } from './data.js';
+import { byId } from './data.js';
+import { pack } from './pack.js';
 import { orders, orderTotal, STATUSES } from './store.js';
 import { logo, money, icons, esc, toast } from './chrome.js';
 
@@ -39,7 +40,7 @@ const payLabel = (o) =>
 const thumbs = (o) =>
   `<span class="thumbs">${o.items
     .slice(0, 3)
-    .map((l) => `<span><img src="${img(byId(l.id).photo, 256)}" alt="" loading="lazy" class="!object-contain p-0.5"></span>`)
+    .map((l) => `<span class="thumb" style="--tile:${byId(l.id).tile}">${pack(byId(l.id), 100)}</span>`)
     .join('')}</span>`;
 
 const view = { status: 'all', q: '', pay: 'all', mode: localStorage.getItem('zillia.view') || 'table', open: null, fresh: new Set() };
@@ -301,11 +302,11 @@ function drawOrder() {
     </div>
     <section class="panel p-4 sm:p-5">
       <div class="flex items-center justify-between"><h3 class="text-[13px] text-ink/55">${t({ en: 'Items', uk: 'Товари' })}</h3>
-        <label class="flex cursor-pointer items-center gap-2 text-[13px]"><input type="checkbox" class="h-4 w-4 accent-[#2e4a33]" data-paid ${o.paid ? 'checked' : ''}>${t({ en: 'Paid', uk: 'Оплачено' })} (${payLabel(o)})</label></div>
+        <label class="flex cursor-pointer items-center gap-2 text-[13px]"><input type="checkbox" class="h-4 w-4 accent-[#141211]" data-paid ${o.paid ? 'checked' : ''}>${o.pay === 'card' ? t({ en: 'Paid by card', uk: 'Оплачено карткою' }) : t({ en: 'Cash received', uk: 'Гроші отримано' })}</label></div>
       <ul class="mt-2 divide-y divide-ink/8">${o.items
         .map((l) => {
           const p = byId(l.id);
-          return `<li class="flex items-center gap-3 py-3"><span class="grid h-12 w-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-clay p-1"><img src="${img(p.photo, 256)}" alt="" class="h-full w-full object-contain"></span><span class="min-w-0 flex-1 text-[14px] leading-snug">${t(p.name)}<span class="block text-ink/50">${p.vol} × ${l.qty}</span></span><span class="text-[14px] tabular-nums">${money(l.price * l.qty)}</span></li>`;
+          return `<li class="flex items-center gap-3 py-3"><span class="thumb h-14 w-11" style="--tile:${p.tile}">${pack(p, 120)}</span><span class="min-w-0 flex-1 text-[14px] leading-snug">${t(p.name)}<span class="block text-ink/50">${p.vol} × ${l.qty}</span></span><span class="text-[14px] tabular-nums">${money(l.price * l.qty)}</span></li>`;
         })
         .join('')}</ul>
       <dl class="mt-2 space-y-1 border-t border-ink/10 pt-3 text-[14px]">
