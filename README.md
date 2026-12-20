@@ -7,8 +7,11 @@ A demo online store for a fictional skincare brand from Lviv, plus the order des
 
 ## What's inside
 
+**Packaging**
+- One photographed line of matte black bottles with copper caps, cut out along traced outlines, with our own printed label wrapped around each body in HTML and CSS (`src/pack.js`)
+
 **Storefront**
-- Home page with bestsellers, shop-by-concern links and a morning/evening routine you can add to the bag in one tap
+- Home page with the whole line standing in front of the wordmark, a chart that shows each active ingredient to scale, and a morning/evening routine you can add to the bag in one tap
 - Catalogue with category and skin-concern filters and sorting
 - Product pages with the active ingredient, stock level, how to use, full INCI list and related products
 - Cart drawer with a free-delivery progress bar
@@ -27,7 +30,7 @@ English by default, Ukrainian with the switch in the header.
 
 ## Stack
 
-Vite (multi-page), Tailwind CSS v4, vanilla JavaScript modules. Fonts: Instrument Serif with Oranienbaum for Cyrillic, Inter. Deployed to GitHub Pages with GitHub Actions.
+Vite (multi-page), Tailwind CSS v4, vanilla JavaScript modules. Fonts: Sofia Sans and Sofia Sans Extra Condensed. Deployed to GitHub Pages with GitHub Actions.
 
 ```bash
 npm install
@@ -36,4 +39,4 @@ npm run dev
 
 ## Credits
 
-Zillia is a fictional brand. The visual design and the product and portrait photos are adapted from the free [Skinrize](https://www.framer.com/marketplace/templates/skinrize/) Framer template by Muddasir Hussain; a couple of textures are from [Unsplash](https://unsplash.com). Storefront logic, checkout and the CRM are built by Andrii Levchenko.
+Zillia is a fictional brand. Packaging mockups are from [Unsplash](https://unsplash.com). Design, storefront, checkout and the CRM are by Andrii Levchenko.
