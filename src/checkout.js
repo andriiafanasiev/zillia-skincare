@@ -1,5 +1,6 @@
 import { t } from './lib/i18n.js';
-import { byId, img } from './data.js';
+import { byId } from './data.js';
+import { pack } from './pack.js';
 import { mountChrome, money, icons, esc } from './chrome.js';
 import { cart, totals, orders } from './store.js';
 
@@ -12,7 +13,7 @@ function summary(lines) {
     .map((l) => {
       const p = byId(l.id);
       return `<li class="flex items-center gap-4 py-4">
-      <span class="relative grid h-16 w-14 shrink-0 place-items-center rounded-xl bg-clay p-1.5"><img src="${img(p.photo, 256)}" alt="" class="h-full w-full object-contain"><span class="absolute -right-0 -top-0 grid h-5 min-w-5 place-items-center rounded-full bg-moss px-1 text-[11px] text-paper">${l.qty}</span></span>
+      <span class="thumb h-20 w-16" style="--tile:${p.tile}">${pack(p, 140)}<span class="absolute -right-0 -top-0 grid h-5 min-w-5 place-items-center rounded-full bg-moss px-1 text-[11px] text-paper">${l.qty}</span></span>
       <span class="min-w-0 flex-1 text-[14px] leading-snug">${t(p.name)}<span class="block text-ink/55">${p.vol}</span></span>
       <span class="text-[14px] font-medium">${money(p.price * l.qty)}</span></li>`;
     })
@@ -27,14 +28,14 @@ function summary(lines) {
 function renderForm() {
   const lines = cart.items();
   if (!lines.length) {
-    page.innerHTML = `<section class="wrap py-24 text-center"><h1 class="display text-[clamp(2.4rem,5vw,4rem)]">${t({ en: 'Your bag is empty', uk: 'Кошик порожній' })}</h1>
+    page.innerHTML = `<section class="wrap py-24 text-center"><h1 class="display text-[clamp(4rem,11vw,11rem)]">${t({ en: 'Your bag is empty', uk: 'Кошик порожній' })}</h1>
       <p class="muted mx-auto mt-4 max-w-[40ch]">${t({ en: 'Add something first, then come back to check out.', uk: 'Спершу додайте щось у кошик, а тоді повертайтеся оформити замовлення.' })}</p>
       <a href="shop.html" class="btn btn-ink mt-8">${t({ en: 'Go to shop', uk: 'До каталогу' })}</a></section>`;
     return;
   }
   page.innerHTML = `
-  <section class="wrap pt-8 lg:pt-12">
-    <h1 class="display text-[clamp(2.4rem,5vw,4rem)]">${t({ en: 'Checkout', uk: 'Оформлення замовлення' })}</h1>
+  <section class="wrap shop-head">
+    <h1 class="display text-[clamp(4rem,11vw,11rem)]">${t({ en: 'Checkout', uk: 'Оформлення замовлення' })}</h1>
   </section>
   <div class="wrap mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
     <form class="space-y-10" novalidate data-form>
@@ -65,11 +66,11 @@ function renderForm() {
         </div>
         <div class="field"><label for="note">${t({ en: 'Comment for us (optional)', uk: 'Коментар до замовлення (необов’язково)' })}</label><textarea class="input" id="note" name="note" rows="3"></textarea></div>
       </fieldset>
-      <div class="rounded-[18px] bg-mist p-4 text-[14px] text-ink/70">${t({ en: 'This is a demo shop. No payment is taken and nothing is shipped: the order is saved only in this browser so you can see it in the CRM.', uk: 'Це демо-магазин. Оплата не списується і нічого не відправляється: замовлення зберігається лише в цьому браузері, щоб ви побачили його в CRM.' })}</div>
+      <div class="bg-mist p-4 text-[14px] text-ink/70">${t({ en: 'This is a demo shop. No payment is taken and nothing is shipped: the order is saved only in this browser so you can see it in the CRM.', uk: 'Це демо-магазин. Оплата не списується і нічого не відправляється: замовлення зберігається лише в цьому браузері, щоб ви побачили його в CRM.' })}</div>
       <button class="btn btn-ink h-14 w-full text-base" type="submit">${t({ en: 'Place order for', uk: 'Замовити на' })} ${money(totals(lines).total)}</button>
     </form>
     <aside class="lg:sticky lg:top-24 lg:self-start">
-      <div class="rounded-[22px] bg-mist p-5 lg:p-6">
+      <div class="bg-mist p-5 lg:p-6">
         <h2 class="mb-2 text-lg font-medium">${t({ en: 'Your order', uk: 'Ваше замовлення' })}</h2>
         ${summary(lines)}
       </div>
@@ -153,16 +154,16 @@ function done(o) {
   page.innerHTML = `
   <section class="wrap grid gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20">
     <div class="reveal">
-      <span class="grid h-14 w-14 place-items-center rounded-full bg-moss text-paper">${icons.check}</span>
-      <h1 class="display mt-8 text-[clamp(2.4rem,5vw,4.2rem)]">${t({ en: `Order #${o.id} is in`, uk: `Замовлення №${o.id} прийнято` })}</h1>
+      <span class="grid h-14 w-14 place-items-center bg-amber text-paper">${icons.check}</span>
+      <h1 class="display mt-8 text-[clamp(3.6rem,8vw,8rem)]">${t({ en: `Order #${o.id} is in`, uk: `Замовлення №${o.id} прийнято` })}</h1>
       <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink/70">${t({ en: `Thank you, ${esc(o.name.split(' ')[0])}. A manager will call ${esc(o.phone)} within 15 minutes to confirm, then we ship the same day.`, uk: `Дякуємо, ${esc(o.name.split(' ')[0])}. Менеджер зателефонує на ${esc(o.phone)} протягом 15 хвилин, щоб підтвердити, і ми відправимо в той самий день.` })}</p>
-      <div class="mt-10 rounded-[22px] bg-ink p-6 text-paper lg:p-8">
-        <p class="display text-2xl">${t({ en: 'Now look behind the counter', uk: 'А тепер погляньте за прилавок' })}</p>
+      <div class="mt-10 bg-ink p-6 text-paper lg:p-8">
+        <p class="display text-4xl">${t({ en: 'Now look behind the counter', uk: 'А тепер погляньте за прилавок' })}</p>
         <p class="mt-3 max-w-[44ch] text-[15px] text-paper/65">${t({ en: 'Your order has just landed in the shop’s CRM with the status “New”. Open it, confirm it, add a tracking number and mark it delivered.', uk: 'Ваше замовлення щойно з’явилося в CRM магазину зі статусом «Нове». Відкрийте його, підтвердьте, додайте ТТН і позначте доставленим.' })}</p>
         <a href="admin.html?order=${o.id}" class="btn mt-6 bg-paper text-ink hover:bg-white">${t({ en: 'Open order in the CRM', uk: 'Відкрити замовлення в CRM' })} ${icons.arrow}</a>
       </div>
     </div>
-    <aside class="rounded-[22px] bg-mist p-5 lg:self-start lg:p-6">
+    <aside class="bg-mist p-5 lg:self-start lg:p-6">
       <h2 class="mb-2 text-lg font-medium">${t({ en: 'Summary', uk: 'Підсумок' })}</h2>
       ${summary(o.items)}
       <p class="mt-5 border-t hair pt-4 text-[14px] text-ink/65">${esc(o.city)}, ${esc(o.branch)}<br>${o.pay === 'card' ? t({ en: 'Card online', uk: 'Карткою онлайн' }) : t({ en: 'Pay on delivery', uk: 'Оплата при отриманні' })}</p>
