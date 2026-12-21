@@ -140,4 +140,3 @@ box.addEventListener('click', (e) => {
   steps.slice(0, -1).forEach((s) => cart.add(s.id));
   addToCart(steps.at(-1).id, 1);
 });
-

@@ -139,7 +139,7 @@ function footerHtml() {
             <li>${t({ en: 'Delivery 1–3 days', uk: 'Доставка 1–3 дні' })}</li>
             <li>${t({ en: 'Card or cash on delivery', uk: 'Картка або оплата при отриманні' })}</li>
             <li>${t({ en: '14 days to return', uk: '14 днів на повернення' })}</li>
-            
+
           </ul>
         </div>
         <div class="text-[15px]">
