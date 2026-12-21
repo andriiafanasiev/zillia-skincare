@@ -17,9 +17,8 @@ document.querySelector('[data-page]').innerHTML = `
 <section class="wrap grid gap-8 pt-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
   <div class="grid grid-cols-2 gap-3 lg:self-start">
     <div class="relative col-span-2 aspect-[5/4] overflow-hidden rounded-[22px] bg-clay">${p.badge === 'best' ? `<span class="tag tag-best !left-4 !top-4">★ ${t({ en: 'Best seller', uk: 'Бестселер' })}</span>` : ''}<img src="${img(p.photo, 1024)}" alt="${t(p.name)}" class="absolute inset-[8%] h-[84%] w-[84%] object-contain drop-shadow-[0_24px_22px_rgb(50_60_30/0.18)]" fetchpriority="high"></div>
-    <div class="col-span-2 relative overflow-hidden aspect-[1.65] bg-clay">
-      <img src="${img(['violet','bloom','night','dew','pink'][products.indexOf(p)%5])}" alt="" loading="lazy" class="w-full h-full object-cover">
-    </div>
+    ${p.gallery.map((g) => `<div class="relative aspect-square overflow-hidden rounded-[18px] bg-clay"><img src="${img(g, 512)}" alt="" loading="lazy" class="absolute inset-[10%] h-[80%] w-[80%] object-contain"></div>`).join('')}
+    <div class="col-span-2 aspect-[5/4] overflow-hidden rounded-[22px] bg-sage"><img src="${img(p.model, 1024)}" alt="" loading="lazy" class="h-full w-full object-cover object-top"></div>
   </div>
   <div class="reveal lg:sticky lg:top-24 lg:self-start lg:pt-4">
     <span class="eyebrow">${t(cat.name)}</span>
@@ -33,7 +32,7 @@ document.querySelector('[data-page]').innerHTML = `
 
     <div class="mt-8 rounded-[22px] bg-mist p-5">
       <div class="flex items-center justify-between">
-        <span class="flex items-baseline gap-2"><span class="font-[family-name:var(--font-display)] text-[2rem] leading-none text-moss">${money(p.price)}</span>${p.old ? `<s class="text-[15px] text-[#775467]">${money(p.old)}</s>` : ''}</span>
+        <span class="flex items-baseline gap-2"><span class="font-[family-name:var(--font-display)] text-[2rem] leading-none text-moss">${money(p.price)}</span>${p.old ? `<s class="text-[15px] text-[#8c977a]">${money(p.old)}</s>` : ''}</span>
         <span class="flex items-center gap-2 text-right text-[14px] ${out ? 'text-[#8c4a1c]' : p.stock < 10 ? 'text-amber' : 'text-moss'}"><span class="h-2 w-2 rounded-full bg-current"></span>${out ? t({ en: 'Out of stock, back in January', uk: 'Немає в наявності, буде в січні' }) : p.stock < 10 ? t({ en: `Only ${p.stock} left`, uk: `Залишилось ${p.stock} шт.` }) : t({ en: 'In stock, ships today', uk: 'В наявності, відправимо сьогодні' })}</span>
       </div>
       <div class="mt-5 flex gap-3">

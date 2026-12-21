@@ -1,15 +1,39 @@
-# Zillia
+# Zillia: skincare shop with a CRM
 
-[Українська](https://andriiafanasiev.github.io/zillia-skincare/?lang=uk) · [English](https://andriiafanasiev.github.io/zillia-skincare/?lang=en) · [Portfolio](https://andriiafanasiev.github.io/portfolio/)
+A demo online store for a fictional skincare brand from Lviv, plus the order desk the shop's manager works in.
 
-Skincare catalogue with twelve illustrated packages, product pages, routines, filters, a bag and local checkout. The [order desk](https://andriiafanasiev.github.io/zillia-skincare/admin.html) has table and board views, order statuses, notes and tracking numbers. Orders live in localStorage and sync across tabs of the same browser. Use the example autofill. No payment, shipment or external CRM is connected. The manager view is local and has no access control.
+**Live:** https://andriiafanasiev.github.io/zillia-skincare/
+**CRM:** https://andriiafanasiev.github.io/zillia-skincare/admin.html
 
-The earlier storefront used the Skinrize template by Muddasir Hussain. The current packaging illustrations and botanical imagery replace the template images.
+## What's inside
 
-## Development
+**Storefront**
+- Home page with bestsellers, shop-by-concern links and a morning/evening routine you can add to the bag in one tap
+- Catalogue with category and skin-concern filters and sorting
+- Product pages with the active ingredient, stock level, how to use, full INCI list and related products
+- Cart drawer with a free-delivery progress bar
+- Checkout with Ukrainian phone formatting, inline validation, Nova Poshta branch or courier, card or cash on delivery
 
-Use Node.js 22 and run `npm ci`, then `npm run dev`. Build for GitHub Pages with `npm run build` and inspect the result with `npm run preview`. A push to main deploys the contents of `dist`.
+**CRM (`admin.html`)**
+- Orders as a table or a drag-and-drop board by status: New, Confirmed, Shipped, Delivered, Cancelled
+- Live counters: new orders to call, orders to pack, parcels on the way, revenue for 7 days
+- Search by name, phone or order number; filter by payment status
+- Order panel: status steps, Nova Poshta tracking number (TTN), payment toggle, customer history, manager notes, full status history
+- Orders placed in the shop appear in the CRM immediately, even in another tab
 
-## Assets
+Both sides read and write the same `localStorage` through `src/store.js`, so the demo needs no server. Replacing that module with API calls (Supabase, Firebase or a custom backend) is the only change needed to run it for real.
 
-[Photography credits and individual licenses](https://andriiafanasiev.github.io/zillia-skincare/credits.html) are included in `public/credits.html`. The photos are illustrative and do not identify the business, staff or completed client work. Fontsource typefaces and licenses are in `public/fonts`.
+English by default, Ukrainian with the switch in the header.
+
+## Stack
+
+Vite (multi-page), Tailwind CSS v4, vanilla JavaScript modules. Fonts: Instrument Serif with Oranienbaum for Cyrillic, Inter. Deployed to GitHub Pages with GitHub Actions.
+
+```bash
+npm install
+npm run dev
+```
+
+## Credits
+
+Zillia is a fictional brand. The visual design and the product and portrait photos are adapted from the free [Skinrize](https://www.framer.com/marketplace/templates/skinrize/) Framer template by Muddasir Hussain; a couple of textures are from [Unsplash](https://unsplash.com). Storefront logic, checkout and the CRM are built by Andrii Levchenko.

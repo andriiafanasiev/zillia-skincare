@@ -51,12 +51,12 @@ function gate() {
     <div class="panel w-full max-w-[420px] p-7 sm:p-9">
       <div class="flex items-center justify-between">${logo()}<span class="rounded-full bg-ink px-2.5 py-1 text-[12px] text-paper">CRM</span></div>
       <h1 class="display mt-10 text-[2.2rem]">${t({ en: 'Order desk', uk: 'Робоче місце менеджера' })}</h1>
-      <p class="muted mt-3 text-[15px] leading-relaxed">${t({ en: 'Manage orders saved in this browser. Changes stay on this device.', uk: 'Керуйте замовленнями з цього браузера. Усі зміни залишаються на пристрої.' })}</p>
+      <p class="muted mt-3 text-[15px] leading-relaxed">${t({ en: 'This is a demo of the shop’s admin panel. No password needed: enter as the manager and try processing orders.', uk: 'Це демо адмін-панелі магазину. Пароль не потрібен: увійдіть як менеджер і спробуйте обробити замовлення.' })}</p>
       <div class="mt-8 flex items-center gap-3 rounded-[14px] bg-mist p-3.5">
         <span class="grid h-10 w-10 place-items-center rounded-full bg-moss text-[15px] font-medium text-paper">О</span>
-        <span class="text-[14px] leading-tight"><b class="block font-medium">${t({ en: 'Olena, manager', uk: 'Олена, менеджерка' })}</b><span class="text-ink/55">Zillia · CRM</span></span>
+        <span class="text-[14px] leading-tight"><b class="block font-medium">${t({ en: 'Olena, manager', uk: 'Олена, менеджерка' })}</b><span class="text-ink/55">manager@zillia.demo</span></span>
       </div>
-      <button class="btn btn-ink mt-4 w-full" data-enter>${t({ en: 'Open workspace', uk: 'Відкрити CRM' })} ${icons.arrow}</button>
+      <button class="btn btn-ink mt-4 w-full" data-enter>${t({ en: 'Enter the demo', uk: 'Увійти в демо' })} ${icons.arrow}</button>
       <div class="mt-6 flex items-center justify-between text-[13px]">
         <a href="index.html" class="text-ink/60 hover:text-ink">← ${t({ en: 'Back to the shop', uk: 'Назад у магазин' })}</a>
         <div class="lang flex items-center" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
@@ -82,7 +82,7 @@ function app() {
       <div class="flex items-center gap-2 lg:mt-auto lg:flex-col lg:items-stretch lg:gap-1">
         <div class="lang lang-dark hidden items-center lg:mb-4 lg:flex lg:px-2" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
         <a href="index.html" class="rounded-[10px] px-3 py-2 text-[14px] text-paper/70 hover:bg-paper/10 hover:text-paper">${t({ en: 'Open the shop', uk: 'Відкрити магазин' })} ↗</a>
-        <button class="hidden rounded-[10px] px-3 py-2 text-left text-[14px] text-paper/70 hover:bg-paper/10 hover:text-paper lg:block" data-reset>${t({ en: 'Reset local data', uk: 'Скинути локальні дані' })}</button>
+        <button class="hidden rounded-[10px] px-3 py-2 text-left text-[14px] text-paper/70 hover:bg-paper/10 hover:text-paper lg:block" data-reset>${t({ en: 'Reset demo data', uk: 'Скинути демо-дані' })}</button>
         <div class="hidden items-center gap-3 border-t border-paper/10 px-2 pt-4 lg:mt-3 lg:flex">
           <span class="grid h-9 w-9 place-items-center rounded-full bg-moss text-[14px]">О</span>
           <span class="text-[13px] leading-tight"><b class="block font-medium">${t({ en: 'Olena', uk: 'Олена' })}</b><button class="text-paper/55 hover:text-paper" data-logout>${t({ en: 'Sign out', uk: 'Вийти' })}</button></span>
@@ -374,13 +374,9 @@ function bindApp() {
       return;
     }
     if (e.target.closest('[data-reset]')) {
-      if (!window.confirm(t({
-        en:'Replace all orders saved in this browser with the initial examples?',
-        uk:'Замінити всі замовлення, збережені в цьому браузері, початковими прикладами?',
-      }))) return;
       orders.reset();
       view.fresh.clear();
-      toast(`<span>${t({ en: 'Local data restored', uk: 'Локальні дані відновлено' })}</span>`);
+      toast(`<span>${t({ en: 'Demo data restored', uk: 'Демо-дані відновлено' })}</span>`);
       return render();
     }
     if (e.target.closest('[data-logout]')) {

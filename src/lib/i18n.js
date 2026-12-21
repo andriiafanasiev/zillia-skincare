@@ -2,10 +2,9 @@
 // localStorage (and can be forced with ?lang=uk); switching reloads so split headings re-measure.
 const KEY = 'lang';
 const param = new URLSearchParams(location.search).get('lang');
-if (param === 'uk' || param === 'en') { try { localStorage.setItem(KEY, param); } catch {} }
 let stored = null;
 try { stored = localStorage.getItem(KEY); } catch {}
-export const lang = param === 'uk' || param === 'en' ? param : stored === 'en' ? 'en' : 'uk';
+export const lang = param === 'uk' || param === 'en' ? param : stored === 'uk' ? 'uk' : 'en';
 
 // t({ en, uk }) picks the current language; plain strings pass through
 export const t = (v) => (v && typeof v === 'object' ? v[lang] ?? v.en : v);
@@ -37,7 +36,7 @@ export function langSwitch() {
       if (b.dataset.lang === lang) return;
       try { localStorage.setItem(KEY, b.dataset.lang); } catch {}
       const url = new URL(location.href);
-      url.searchParams.set('lang', b.dataset.lang);
+      url.searchParams.delete('lang');
       location.replace(url.toString());
     });
   });

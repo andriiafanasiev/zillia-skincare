@@ -16,7 +16,8 @@ export const icons = {
   arrow: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
 };
 
-export const logo = (cls = '') => `<span class="wordmark ${cls}">Zillia</span>`;
+export const logo = (cls = '') =>
+  `<span class="inline-flex items-center gap-2 text-moss ${cls}"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 4c4.6 5.8 7.4 9.6 7.4 13.3a7.4 7.4 0 0 1-14.8 0C8.6 13.6 11.4 9.8 16 4Z"/><path d="M16 28V15.5m0 5 3.6-3.6M16 23.5l-3.2-3.2" stroke-linecap="round"/></svg><span class="font-[family-name:var(--font-display)] text-[27px] leading-none tracking-[0.02em]">ZILLIA</span></span>`;
 
 const nav = [
   { href: 'shop.html', label: { en: 'Shop all', uk: 'Усі товари' } },
@@ -100,11 +101,11 @@ function headerHtml() {
     <div class="wrap flex h-16 items-center justify-between gap-6 lg:h-[72px]">
       <a href="index.html" aria-label="Zillia, ${t({ en: 'home', uk: 'головна' })}">${logo()}</a>
       <nav class="hidden items-center gap-8 text-[15px] lg:flex" aria-label="Main">
-        ${nav.map((n) => `<a href="${n.href}" class="text-[#725e6b] transition-colors hover:text-moss ${page === n.href ? '!text-moss' : ''}">${t(n.label)}</a>`).join('')}
+        ${nav.map((n) => `<a href="${n.href}" class="text-[#717f5d] transition-colors hover:text-moss ${page === n.href ? '!text-moss' : ''}">${t(n.label)}</a>`).join('')}
       </nav>
       <div class="flex items-center gap-2 sm:gap-3">
         <div class="lang hidden items-center sm:flex" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="uk">UA</button></div>
-        <button class="flex h-11 items-center gap-2 rounded-full bg-moss pl-4 pr-3 text-paper hover:bg-[#65344b]" data-open-cart aria-label="${t({ en: 'Open bag', uk: 'Відкрити кошик' })}">${icons.bag}<span class="cart-count !bg-paper !text-moss" data-cart-count>0</span></button>
+        <button class="flex h-11 items-center gap-2 rounded-full bg-moss pl-4 pr-3 text-paper hover:bg-[#3a4829]" data-open-cart aria-label="${t({ en: 'Open bag', uk: 'Відкрити кошик' })}">${icons.bag}<span class="cart-count !bg-paper !text-moss" data-cart-count>0</span></button>
         <button class="grid h-11 w-11 place-items-center rounded-full hover:bg-ink/5 lg:hidden" data-menu-btn aria-expanded="false" aria-label="${t({ en: 'Menu', uk: 'Меню' })}">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
         </button>
@@ -126,7 +127,7 @@ function footerHtml() {
       <div class="grid gap-12 border-t hair pt-14 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
           ${logo()}
-          <p class="muted mt-5 max-w-[32ch] text-[15px] leading-relaxed">${t({ en: 'Small-batch skincare made in Lviv. Every formula prints its active ingredient and percentage on the bottle.', uk: 'Робимо косметику невеликими партіями у Львові. На кожному флаконі вказаний активний інгредієнт і його відсоток.' })}</p>
+          <p class="muted mt-5 max-w-[32ch] text-[15px] leading-relaxed">${t({ en: 'Small-batch skincare made in Lviv. Every formula prints its active ingredient and percentage on the bottle.', uk: 'Догляд малими партіями зі Львова. На кожному флаконі вказаний активний інгредієнт і його відсоток.' })}</p>
           <a href="shop.html" class="btn btn-ink btn-sm mt-6">${t({ en: 'Shop now', uk: 'До каталогу' })}</a>
         </div>
         <div class="text-[15px]">
@@ -139,7 +140,7 @@ function footerHtml() {
             <li>${t({ en: 'Delivery 1–3 days', uk: 'Доставка 1–3 дні' })}</li>
             <li>${t({ en: 'Card or cash on delivery', uk: 'Картка або оплата при отриманні' })}</li>
             <li>${t({ en: '14 days to return', uk: '14 днів на повернення' })}</li>
-
+            <li><a class="hover:text-moss" href="tel:+380441234567">+380 44 123 45 67</a></li>
           </ul>
         </div>
         <div class="text-[15px]">
@@ -149,8 +150,8 @@ function footerHtml() {
         </div>
       </div>
       <p class="pointer-events-none mt-14 select-none text-center font-[family-name:var(--font-display)] text-[clamp(5rem,22vw,20rem)] leading-[0.8] tracking-[-0.01em] text-clay" aria-hidden="true">ZILLIA</p>
-      <div class="mt-8 flex flex-col gap-2 border-t hair py-6 text-[13px] text-[#725e6b] md:flex-row md:justify-between">
-        <p>© 2026 Zillia · <a href="./credits.html" class="underline">${t({en:'Photography',uk:'Фото'})}</a></p>
+      <div class="mt-8 flex flex-col gap-2 border-t hair py-6 text-[13px] text-[#717f5d] md:flex-row md:justify-between">
+        <p>© 2026 Zillia. ${t({ en: 'Demo website: a fictional brand, no real orders are sent. Design and photos adapted from the free Skinrize template by Muddasir Hussain.', uk: 'Демо-сайт: вигаданий бренд, реальні замовлення не надсилаються. Дизайн і фото адаптовано з безкоштовного шаблону Skinrize (Muddasir Hussain).' })}</p>
         <p class="shrink-0">${t({ en: 'Development', uk: 'Розробка' })}: <a class="text-moss hover:underline" href="https://andriiafanasiev.github.io/portfolio/">${t({ en: 'Andrii Levchenko', uk: 'Андрій Левченко' })}</a></p>
       </div>
     </div>
@@ -237,13 +238,6 @@ export function mountChrome() {
   document.body.insertAdjacentHTML('afterbegin', headerHtml());
   document.body.insertAdjacentHTML('beforeend', footerHtml() + drawerHtml());
   document.documentElement.lang = lang;
-  const titles = {
-    'index.html': t({uk:'Ботанічний догляд зі Львова',en:'Botanical skincare from Lviv'}),
-    'shop.html': t({uk:'Каталог',en:'Shop'}),
-    'checkout.html': t({uk:'Оформлення замовлення',en:'Checkout'}),
-  };
-  const pageTitle = titles[location.pathname.split('/').pop() || 'index.html'];
-  if (pageTitle) document.title = `Zillia · ${pageTitle}`;
   langSwitch();
   renderCart();
   cart.onChange(renderCart);
@@ -259,15 +253,6 @@ export function mountChrome() {
     const open = mb.getAttribute('aria-expanded') !== 'true';
     mb.setAttribute('aria-expanded', String(open));
     menu.hidden = !open;
-  });
-  menu.addEventListener('click', e => {
-    if (e.target.closest('a')) mb.click();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !menu.hidden) {
-      mb.click();
-      mb.focus();
-    }
   });
 
   document.addEventListener('click', (e) => {
