@@ -16,30 +16,23 @@ const values = [
 ];
 
 document.querySelector('[data-page]').innerHTML = `
-<section class="wrap pt-3">
-  <div class="hero flex min-h-[640px] flex-col lg:min-h-[700px]">
-    <div class="relative z-10 flex max-w-[600px] flex-1 flex-col p-6 pb-0 sm:p-10 lg:p-14">
-      <span class="eyebrow reveal">${t({ en: 'Small-batch skincare from Lviv', uk: 'Догляд малими партіями зі Львова' })}</span>
-      <h1 class="display reveal mt-5 text-[clamp(2.9rem,6.4vw,5.6rem)]" style="animation-delay:.05s">${t({ en: 'Skincare that tells you what’s inside', uk: 'Догляд, що чесно каже, що всередині' })}</h1>
-      <p class="reveal mt-5 max-w-[40ch] text-[17px] leading-relaxed text-[#717f5d]" style="animation-delay:.1s">${t({ en: 'Every bottle prints its active ingredient and percentage on the front. No hidden blends, no fragrance in serums, delivery across Ukraine in 1–3 days.', uk: 'На кожному флаконі спереду вказано активний інгредієнт і його відсоток. Без прихованих сумішей і ароматизаторів у сироватках, доставка по Україні за 1–3 дні.' })}</p>
-      <div class="reveal mt-7 flex flex-wrap gap-2.5" style="animation-delay:.15s">
-        <a href="shop.html" class="btn btn-ink">${t({ en: 'Shop now', uk: 'Обрати догляд' })}</a>
-        <a href="#routine" class="btn btn-line">${t({ en: 'Build a routine', uk: 'Скласти ритуал' })}</a>
-      </div>
-      <a href="product.html?id=${hero.id}" class="hero-label reveal mb-6 mt-10 grid w-full max-w-[340px] grid-cols-[96px_1fr] gap-4 p-2.5 transition-shadow hover:shadow-lg sm:mb-10 lg:mb-14 lg:mt-12" style="animation-delay:.3s">
-        <span class="relative grid aspect-square place-items-center rounded-[10px] bg-clay"><span class="tag tag-best !left-1.5 !top-1.5 !px-2 !py-0.5 !text-[10px]">★ ${t({ en: 'Best seller', uk: 'Бестселер' })}</span><img src="${img(hero.photo, 256)}" alt="" class="h-[78%] object-contain pt-3"></span>
-        <span class="flex min-w-0 flex-col py-1 pr-1">
-          <span class="card-name !mt-0 !text-[1.15rem]">${t(hero.name)}</span>
-          <span class="mt-1 line-clamp-2 text-[13px] leading-snug text-[#717f5d]">${t(hero.short)}</span>
-          <span class="card-meta !mt-auto pt-1"><span>${money(hero.price)}</span><s>${money(hero.old)}</s></span>
-        </span>
-      </a>
-    </div>
-    <img src="${img(looks.hero, 1024)}" alt="${t({ en: 'Woman with glowing skin', uk: 'Жінка з сяючою шкірою' })}" class="hero-model pointer-events-none relative ml-auto mt-[-40px] max-h-[420px] lg:absolute lg:mt-0 lg:max-h-none" fetchpriority="high">
-  </div>
+<section class="botanical">
+ <div class="statement reveal">
+   <p>${t({en:'Botanical skincare · Lviv',uk:'Ботанічний догляд · Львів'})}</p>
+   <h1>${t({en:'The daily<br><i>ritual</i>',uk:'Щоденний<br><i>ритуал</i>'})}</h1>
+   <p>${t({en:'Build a morning and evening routine. The active ingredient and its concentration are right on the label.',uk:'Зберіть свій ранковий і вечірній догляд. Активні компоненти та їхні концентрації вже на етикетці.'})}</p>
+   <div><a class="btn btn-ink" href="shop.html">${t({en:'Shop all',uk:'До каталогу'})} ${icons.arrow}</a>
+   <a href="#routine">${t({en:'Choose a routine',uk:'Підібрати догляд'})}</a></div>
+ </div>
+ <figure class="campaign">
+   <img fetchpriority="high" src="./photos/cover.webp" alt="" class="petal">
+   <a class="feature" href="product.html?id=${hero.id}"><img src="${img(hero.photo)}" alt="${t(hero.name)}" fetchpriority="high"></a>
+   <figcaption><a href="product.html?id=${hero.id}"><strong>${t(hero.name)}</strong><br>${hero.pct} · ${hero.vol} · ${money(hero.price)}</a>
+   <button data-add="${hero.id}" aria-label="${t({en:'Add to bag',uk:'Додати в кошик'})}">${icons.plus}</button></figcaption>
+ </figure>
 </section>
 
-<section class="wrap mt-24 text-center lg:mt-32">
+<section id="lab" class="wrap mt-24 text-center lg:mt-32">
   <span class="eyebrow">${t({ en: 'Why Zillia', uk: 'Чому Zillia' })}</span>
   <p class="display-soft mx-auto mt-5 max-w-[30ch] text-[clamp(1.6rem,2.8vw,2.4rem)]">${t({ en: 'We think good skin should not depend on reading the small print. So we put the important part in big letters on the front.', uk: 'Ми вважаємо, що гарна шкіра не має залежати від дрібного шрифту. Тому головне пишемо великими літерами спереду.' })}</p>
   <div class="mx-auto mt-12 grid max-w-[620px] grid-cols-[1fr_1.15fr_1fr] items-end gap-2 sm:gap-3">
@@ -97,7 +90,7 @@ document.querySelector('[data-page]').innerHTML = `
           const n = products.filter((p) => p.concerns.includes(c.id)).length;
           return `<li class="border-b hair"><a href="shop.html?concern=${c.id}" class="group flex items-center justify-between gap-4 py-4">
             <span class="display text-[clamp(1.4rem,2.2vw,1.9rem)] transition-transform duration-500 group-hover:translate-x-1.5">${t(c.name)}</span>
-            <span class="flex items-center gap-4 text-[14px] text-[#717f5d]"><span>${t({ en: `${n} products`, uk: `${n} засобів` })}</span><span class="grid h-10 w-10 place-items-center rounded-full bg-clay text-moss transition-colors group-hover:bg-moss group-hover:text-paper">${icons.arrow}</span></span>
+            <span class="flex items-center gap-4 text-[14px] text-[#725e6b]"><span>${t({ en: `${n} products`, uk: `${n} засобів` })}</span><span class="grid h-10 w-10 place-items-center rounded-full bg-clay text-moss transition-colors group-hover:bg-moss group-hover:text-paper">${icons.arrow}</span></span>
           </a></li>`;
         })
         .join('')}</ul>
@@ -105,22 +98,7 @@ document.querySelector('[data-page]').innerHTML = `
   </div>
 </section>
 
-<section class="wrap mt-24 lg:mt-32">
-  <div class="hero grid items-center lg:grid-cols-2">
-    <div class="relative z-10 p-6 sm:p-10 lg:p-14">
-      <span class="eyebrow">${t({ en: 'Get started', uk: 'Почніть зараз' })}</span>
-      <h2 class="display mt-4 max-w-[14ch] text-[clamp(2.2rem,4.4vw,3.8rem)]">${t({ en: 'Minus 10% on your first order', uk: 'Мінус 10% на перше замовлення' })}</h2>
-      <p class="muted mt-4 max-w-[38ch] text-[16px]">${t({ en: 'Leave your email and we’ll send the code, plus one short letter a month about what actually works.', uk: 'Залиште email, і ми надішлемо код, а далі один короткий лист на місяць про те, що справді працює.' })}</p>
-      <form class="mt-7 flex max-w-[420px] gap-2" data-sub novalidate>
-        <label class="sr-only" for="sub-email">Email</label>
-        <input id="sub-email" type="email" required autocomplete="email" placeholder="name@email.com" class="input h-12 rounded-full border-0 bg-paper">
-        <button class="btn btn-ink h-12 shrink-0">${t({ en: 'Get the code', uk: 'Отримати код' })}</button>
-      </form>
-      <p class="mt-3 h-5 text-[14px] text-moss" data-sub-msg aria-live="polite"></p>
-    </div>
-    <img src="${img(looks.news, 1024)}" alt="" loading="lazy" class="h-full max-h-[460px] w-full object-cover object-left lg:max-h-none">
-  </div>
-</section>
+
 `;
 
 mountChrome();
@@ -136,7 +114,7 @@ function renderRoutine(key) {
       return `<li class="flex flex-col overflow-hidden rounded-[18px] bg-paper">
         ${tile(p, 'aspect-square !rounded-none !bg-clay')}
         <div class="flex flex-1 flex-col p-4">
-          <span class="text-[13px] text-[#717f5d]">${i + 1}. ${t(s.step)}</span>
+          <span class="text-[13px] text-[#725e6b]">${i + 1}. ${t(s.step)}</span>
           <a href="product.html?id=${p.id}" class="card-name !text-[1.25rem]">${t(p.name)}</a>
           <span class="mt-auto pt-2 text-[15px] text-moss">${money(p.price)}</span>
         </div>
@@ -144,7 +122,7 @@ function renderRoutine(key) {
     })
     .join('')}</ol>
   <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-    <p class="text-[15px] text-[#717f5d]">${t({ en: 'Whole routine', uk: 'Увесь ритуал' })}: <b class="font-medium text-moss">${money(sum)}</b>. ${t({ en: 'Delivery is free.', uk: 'Доставка безкоштовна.' })}</p>
+    <p class="text-[15px] text-[#725e6b]">${t({ en: 'Whole routine', uk: 'Увесь ритуал' })}: <b class="font-medium text-moss">${money(sum)}</b>. ${t({ en: 'Delivery is free.', uk: 'Доставка безкоштовна.' })}</p>
     <button class="btn btn-ink" data-add-routine="${key}">${t({ en: 'Add all four to bag', uk: 'Додати всі чотири в кошик' })}</button>
   </div>`;
 }
@@ -163,14 +141,3 @@ box.addEventListener('click', (e) => {
   addToCart(steps.at(-1).id, 1);
 });
 
-// Newsletter (demo)
-const form = document.querySelector('[data-sub]');
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const el = form.querySelector('input');
-  const ok = /^\S+@\S+\.\S{2,}$/.test(el.value.trim());
-  el.setAttribute('aria-invalid', String(!ok));
-  document.querySelector('[data-sub-msg]').textContent = ok
-    ? t({ en: 'Your code: HELLO10. Add it to the order comment at checkout.', uk: 'Ваш код: HELLO10. Вкажіть його в коментарі до замовлення.' })
-    : t({ en: 'Check the email, it looks incomplete', uk: 'Перевірте email, він виглядає неповним' });
-});

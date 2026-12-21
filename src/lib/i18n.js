@@ -37,8 +37,8 @@ export function langSwitch() {
       if (b.dataset.lang === lang) return;
       try { localStorage.setItem(KEY, b.dataset.lang); } catch {}
       const url = new URL(location.href);
-      url.searchParams.delete('lang');
-      url.searchParams.set('lang', b.dataset.lang); location.replace(url.toString());
+      url.searchParams.set('lang', b.dataset.lang);
+      location.replace(url.toString());
     });
   });
 }
