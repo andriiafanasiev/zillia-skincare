@@ -38,6 +38,10 @@ function renderForm() {
   </section>
   <div class="wrap mt-8 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
     <form class="space-y-10" novalidate data-form>
+      <div class="bg-mist p-4 text-sm">
+        <p>${t({en:'Use example details. Your order stays in this browser. No payment or shipping.', uk:'Використайте умовні дані. Замовлення залишиться в цьому браузері, без оплати й відправлення.'})}</p>
+        <button type="button" data-example class="underline mt-2">${t({en:'Fill example details',uk:'Підставити умовні дані'})}</button>
+      </div>
       <fieldset class="space-y-4">
         <legend class="mb-4 text-lg font-medium">${t({ en: 'Contact', uk: 'Контакти' })}</legend>
         <div class="grid gap-4 sm:grid-cols-2">
@@ -65,8 +69,8 @@ function renderForm() {
         </div>
         <div class="field"><label for="note">${t({ en: 'Comment for us (optional)', uk: 'Коментар до замовлення (необов’язково)' })}</label><textarea class="input" id="note" name="note" rows="3"></textarea></div>
       </fieldset>
-      <div class="rounded-[18px] bg-mist p-4 text-[14px] text-ink/70">${t({ en: 'This is a demo shop. No payment is taken and nothing is shipped: the order is saved only in this browser so you can see it in the CRM.', uk: 'Це демо-магазин. Оплата не списується і нічого не відправляється: замовлення зберігається лише в цьому браузері, щоб ви побачили його в CRM.' })}</div>
-      <button class="btn btn-ink h-14 w-full text-base" type="submit">${t({ en: 'Place order for', uk: 'Замовити на' })} ${money(totals(lines).total)}</button>
+
+      <button class="btn btn-ink h-14 w-full text-base" type="submit">${t({ en: 'Save order for', uk: 'Зберегти на' })} ${money(totals(lines).total)}</button>
     </form>
     <aside class="lg:sticky lg:top-24 lg:self-start">
       <div class="rounded-[22px] bg-mist p-5 lg:p-6">
@@ -89,6 +93,13 @@ const msg = {
 function bind(lines) {
   const form = document.querySelector('[data-form]');
   const phone = form.phone;
+  form.querySelector('[data-example]').onclick = () => {
+    for (const [key, value] of Object.entries({name: 'Олена Квітка', phone:'+380 00 000 00 00', city:'Львів', branch:'№ 1', email:'olena@example.com'})) {
+      const input = form.elements.namedItem(key);
+      input.value = value;
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+  };
   phone.addEventListener('focus', () => {
     if (!phone.value) phone.value = '+380 ';
   });
@@ -154,8 +165,8 @@ function done(o) {
   <section class="wrap grid gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-20">
     <div class="reveal">
       <span class="grid h-14 w-14 place-items-center rounded-full bg-moss text-paper">${icons.check}</span>
-      <h1 class="display mt-8 text-[clamp(2.4rem,5vw,4.2rem)]">${t({ en: `Order #${o.id} is in`, uk: `Замовлення №${o.id} прийнято` })}</h1>
-      <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink/70">${t({ en: `Thank you, ${esc(o.name.split(' ')[0])}. A manager will call ${esc(o.phone)} within 15 minutes to confirm, then we ship the same day.`, uk: `Дякуємо, ${esc(o.name.split(' ')[0])}. Менеджер зателефонує на ${esc(o.phone)} протягом 15 хвилин, щоб підтвердити, і ми відправимо в той самий день.` })}</p>
+      <h1 class="display mt-8 text-[clamp(2.4rem,5vw,4.2rem)]">${t({ en: `Order #${o.id} saved`, uk: `Замовлення №${o.id} збережено` })}</h1>
+      <p class="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-ink/70">${t({ en: 'Saved in this browser only. No payment or shipping.', uk: 'Збережено тільки в цьому браузері. Без оплати та відправлення.' })}</p>
       <div class="mt-10 rounded-[22px] bg-ink p-6 text-paper lg:p-8">
         <p class="display text-2xl">${t({ en: 'Now look behind the counter', uk: 'А тепер погляньте за прилавок' })}</p>
         <p class="mt-3 max-w-[44ch] text-[15px] text-paper/65">${t({ en: 'Your order has just landed in the shop’s CRM with the status “New”. Open it, confirm it, add a tracking number and mark it delivered.', uk: 'Ваше замовлення щойно з’явилося в CRM магазину зі статусом «Нове». Відкрийте його, підтвердьте, додайте ТТН і позначте доставленим.' })}</p>
