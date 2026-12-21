@@ -8,8 +8,8 @@
   --color-clay: #e7e9d4;
   --color-sage: #cfd1b4;
   --color-mist: #f7f7e4;
-  --font-display: 'Instrument Serif', 'Oranienbaum', 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: "cormorant-garamond", sans-serif;
+  --font-sans: "manrope", system-ui, sans-serif;
 }
 
 @layer base {
