@@ -9,7 +9,7 @@ const tile = (p, cls = '') =>
   `<a href="product.html?id=${p.id}" class="group relative block overflow-hidden rounded-[18px] bg-sage ${cls}" aria-label="${t(p.name)}"><img src="${img(p.photo, 512)}" alt="" loading="lazy" class="absolute inset-[10%] h-[80%] w-[80%] object-contain drop-shadow-[0_16px_14px_rgb(50_60_30/0.18)] transition-transform duration-700 group-hover:-translate-y-1.5"></a>`;
 
 const values = [
-  ['M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', { en: 'Honest labels', uk: 'Чесні етикетки' }, { en: 'The active ingredient and its percentage are printed on the front.', uk: 'Активний інгредієнт і його відсоток надруковані спереду.' }],
+  ['M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', { en: 'Honest labels', uk: 'Чесні етикетки' }, { en: 'The active ingredient and its percentage are printed on the front.', uk: 'Назва дієвої речовини й концентрація на лицьовому боці.' }],
   ['M7 4h10M9 4v6l-4 9a1 1 0 0 0 .9 1.5h12.2a1 1 0 0 0 .9-1.5l-4-9V4', { en: 'pH checked', uk: 'Перевірка pH' }, { en: 'Every batch of 400 bottles is measured before it is poured.', uk: 'Кожну партію з 400 флаконів вимірюємо перед розливом.' }],
   ['M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z', { en: 'Gentle by default', uk: 'М’які за замовчуванням' }, { en: 'No added fragrance in anything that stays on the face.', uk: 'Без ароматизаторів у всьому, що залишається на обличчі.' }],
   ['M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4', { en: 'Refill and return', uk: 'Поверніть флакон' }, { en: 'Bring empty glass back and get 10% off the next one.', uk: 'Принесіть порожнє скло й отримайте −10% на наступний.' }],
@@ -45,7 +45,7 @@ document.querySelector('[data-page]').innerHTML = `
 <section class="wrap mt-24 lg:mt-32" aria-labelledby="best-title">
   <div class="text-center">
     <span class="eyebrow">${t({ en: 'Best sellers', uk: 'Бестселери' })}</span>
-    <h2 id="best-title" class="display mx-auto mt-4 max-w-[16ch] text-[clamp(2.2rem,4.4vw,3.8rem)]">${t({ en: 'Most loved, most reordered', uk: 'Найулюбленіше й найчастіше повторне' })}</h2>
+    <h2 id="best-title" class="display mx-auto mt-4 max-w-[16ch] text-[clamp(2.2rem,4.4vw,3.8rem)]">${t({ en: 'Everyday favourites', uk: 'Засоби на щодень' })}</h2>
   </div>
   <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">${best.map((p) => card(p)).join('')}</div>
   <div class="mt-8 text-center"><a href="shop.html" class="btn btn-line">${t({ en: `See all ${products.length} products`, uk: `Усі ${products.length} засобів` })}</a></div>

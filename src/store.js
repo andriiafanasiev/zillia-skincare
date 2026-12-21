@@ -1,4 +1,4 @@
-// Demo data layer. The shop and the CRM share one browser: the cart and every order live in
+// Local data layer. The shop and the CRM share one browser: the cart and every order live in
 // localStorage, so an order placed on the site shows up in the admin panel straight away.
 // Swapping this file for API calls is all it takes to put a real backend behind both.
 import { products, byId, FREE_SHIPPING, SHIPPING } from './data.js';

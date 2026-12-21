@@ -374,6 +374,10 @@ function bindApp() {
       return;
     }
     if (e.target.closest('[data-reset]')) {
+      if (!window.confirm(t({
+        en:'Replace all orders saved in this browser with the initial examples?',
+        uk:'Замінити всі замовлення, збережені в цьому браузері, початковими прикладами?',
+      }))) return;
       orders.reset();
       view.fresh.clear();
       toast(`<span>${t({ en: 'Local data restored', uk: 'Локальні дані відновлено' })}</span>`);

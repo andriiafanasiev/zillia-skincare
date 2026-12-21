@@ -126,7 +126,7 @@ function footerHtml() {
       <div class="grid gap-12 border-t hair pt-14 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
         <div>
           ${logo()}
-          <p class="muted mt-5 max-w-[32ch] text-[15px] leading-relaxed">${t({ en: 'Small-batch skincare made in Lviv. Every formula prints its active ingredient and percentage on the bottle.', uk: 'Догляд малими партіями зі Львова. На кожному флаконі вказаний активний інгредієнт і його відсоток.' })}</p>
+          <p class="muted mt-5 max-w-[32ch] text-[15px] leading-relaxed">${t({ en: 'Small-batch skincare made in Lviv. Every formula prints its active ingredient and percentage on the bottle.', uk: 'Робимо косметику невеликими партіями у Львові. На кожному флаконі вказаний активний інгредієнт і його відсоток.' })}</p>
           <a href="shop.html" class="btn btn-ink btn-sm mt-6">${t({ en: 'Shop now', uk: 'До каталогу' })}</a>
         </div>
         <div class="text-[15px]">
@@ -237,6 +237,13 @@ export function mountChrome() {
   document.body.insertAdjacentHTML('afterbegin', headerHtml());
   document.body.insertAdjacentHTML('beforeend', footerHtml() + drawerHtml());
   document.documentElement.lang = lang;
+  const titles = {
+    'index.html': t({uk:'Ботанічний догляд зі Львова',en:'Botanical skincare from Lviv'}),
+    'shop.html': t({uk:'Каталог',en:'Shop'}),
+    'checkout.html': t({uk:'Оформлення замовлення',en:'Checkout'}),
+  };
+  const pageTitle = titles[location.pathname.split('/').pop() || 'index.html'];
+  if (pageTitle) document.title = `Zillia · ${pageTitle}`;
   langSwitch();
   renderCart();
   cart.onChange(renderCart);
